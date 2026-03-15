@@ -1,0 +1,68 @@
+.dropZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 24px;
+  border: 2px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dropZone:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dropZone:focus-visible {
+  border-color: #0E68AB;
+  box-shadow: 0 0 0 3px rgba(14, 104, 171, 0.2);
+}
+
+.active {
+  border-color: #0E68AB;
+  background: rgba(14, 104, 171, 0.08);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.icon {
+  color: #666680;
+  transition: color 0.2s ease;
+}
+
+.dropZone:hover .icon,
+.active .icon {
+  color: #0E68AB;
+}
+
+.text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #a0a0b8;
+}
+
+.text strong {
+  color: #d0d0e0;
+}
+
+.subtext {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #666680;
+}
+
+.fileName {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #00c853;
+}

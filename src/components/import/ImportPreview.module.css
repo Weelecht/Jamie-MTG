@@ -1,0 +1,234 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--nav-height) - 24px);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+@media (max-width: 767px) {
+  .container {
+    height: calc(100dvh - var(--tabs-height) - 24px);
+  }
+}
+
+/* ── Top bar ── */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.statValue {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: 0.65rem;
+}
+
+.divider {
+  width: 1px;
+  height: 10px;
+  background: var(--border);
+  margin: 0 3px;
+}
+
+.foundColor { color: var(--success); }
+.notFoundColor { color: var(--error); }
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cancelBtn {
+  padding: 4px 10px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.1s, border-color 0.1s;
+}
+
+.cancelBtn:hover {
+  color: var(--text-heading);
+  border-color: var(--text-secondary);
+}
+
+.confirmBtn {
+  padding: 4px 12px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  white-space: nowrap;
+}
+
+.confirmBtn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.confirmBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Contact sheet grid ── */
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 5), 1fr);
+  grid-template-rows: repeat(var(--rows, 1), 1fr);
+  gap: 0;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: default;
+  user-select: none;
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cellIn 0.3s ease both;
+  animation-delay: calc(var(--d, 0) * 40ms);
+}
+
+@keyframes cellIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  transition: border-color 0.1s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cell:hover::after {
+  border-color: var(--accent);
+}
+
+.cardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.qtyBadge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  z-index: 2;
+  padding: 0 4px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+/* ── No-image ── */
+.noImage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1e1b1c;
+  color: var(--text-secondary);
+  padding: 4px;
+}
+
+.noImageName {
+  font-size: 0.5rem;
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+/* ── Hover magnification loupe ── */
+.loupe {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg);
+}
+
+.loupeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.loupeName {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Empty state ── */
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.emptyText {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}

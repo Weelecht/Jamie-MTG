@@ -1,0 +1,28 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: calc(var(--nav-height) + 12px) 12px 12px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: calc(var(--nav-height) + 16px) 16px 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .main {
+    padding-top: 12px;
+    padding-bottom: calc(var(--tabs-height) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+}

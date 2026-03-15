@@ -1,0 +1,236 @@
+.dashboard {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.search {
+  max-width: 600px;
+  margin: 1.5rem auto;
+}
+
+.results {
+  margin-top: 1.5rem;
+}
+
+.resultsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.resultsHeader h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* ── Size slider ── */
+.sizeSlider {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sizeSlider input[type="range"] {
+  width: 80px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 4px;
+}
+
+.sizeIconSm { color: var(--text-secondary); font-size: 0.55rem; line-height: 1; }
+.sizeIconLg { color: var(--text-secondary); font-size: 0.95rem; line-height: 1; }
+
+/* ── Card wrapper (rarity borders) ── */
+.cardWrapper {
+  width: 100%;
+  cursor: grab;
+  position: relative;
+  overflow: hidden;
+  border-radius: 5% / 3.5%;
+}
+
+.cardWrapper:active { cursor: grabbing; }
+
+.cardWrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  transition: border-color 0.1s ease;
+  pointer-events: none;
+}
+
+.cardWrapper[data-rarity="common"]::after { border-color: #6b7280; }
+.cardWrapper[data-rarity="uncommon"]::after { border-color: #717D8A; }
+.cardWrapper[data-rarity="rare"]::after { border-color: #C7A44E; }
+.cardWrapper[data-rarity="mythic"]::after { border-color: #D35400; }
+
+.cardWrapper:hover::after { border-width: 2px; }
+
+.cardWrapper:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ── Loupe ── */
+.loupe {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg);
+}
+
+.loupeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.loupeName {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loadingText {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 2rem;
+}
+
+.quickActions {
+  margin-top: 1rem;
+}
+
+.quickActions h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.actionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow);
+}
+
+.actionCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.actionIcon {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.actionLabel {
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 0.25rem;
+}
+
+.actionDesc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.statsBar {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .statsBar {
+    gap: 1.5rem;
+  }
+
+  .sizeSlider {
+    display: none;
+  }
+}

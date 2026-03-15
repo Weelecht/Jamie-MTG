@@ -1,0 +1,216 @@
+.container {
+  margin-bottom: 1.5rem;
+}
+
+.heading {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-heading);
+}
+
+.desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+/* Format row */
+.formatRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.formatLabel {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.formatSelect {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.15s;
+}
+
+.tab:hover {
+  color: var(--accent);
+}
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Search */
+.searchSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.searchInput {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-light);
+}
+
+.searching {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.empty {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* Card list */
+.cardList {
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s;
+  font-size: 0.85rem;
+}
+
+.cardRow:last-child {
+  border-bottom: none;
+}
+
+.cardRow:hover {
+  background: var(--accent-light);
+}
+
+.cardRow.selected {
+  background: var(--accent-light);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.cardName {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+.cardType {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardQty {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.cardSet {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.cardColors {
+  display: flex;
+  gap: 3px;
+}
+
+.colorDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+/* Preview */
+.preview {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--accent-light);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+}
+
+.previewInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.previewName {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+}
+
+.previewType {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.previewColors {
+  display: flex;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.previewOracle {
+  font-size: 0.78rem;
+  color: var(--text);
+  line-height: 1.4;
+  margin: 0;
+  white-space: pre-line;
+}

@@ -1,0 +1,311 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.nameInput {
+  flex: 1;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text-heading);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nameInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-light);
+}
+
+/* Stats bar */
+.statsBar {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  background: var(--bg-elevated);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.statValue {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-heading);
+}
+
+.statLabel {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ownedColor {
+  color: var(--success);
+}
+
+/* Validation */
+.validationErrors {
+  padding: 0.75rem 1rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+  border-radius: 8px;
+}
+
+.validationWarnings {
+  padding: 0.75rem 1rem;
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid var(--warning);
+  border-radius: 8px;
+}
+
+.validationPass {
+  padding: 0.5rem 1rem;
+  background: var(--success-bg);
+  border: 1px solid var(--success);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--success);
+  font-weight: 500;
+}
+
+.validationTitle {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  color: var(--error);
+}
+
+.validationItem {
+  font-size: 0.78rem;
+  margin: 0.15rem 0;
+  color: inherit;
+}
+
+/* Strategy */
+.strategy {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Substitutions */
+.substitutionSection {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.subToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--info-bg);
+  border: none;
+  color: var(--info);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chevron {
+  margin-left: auto;
+  font-size: 0.7rem;
+}
+
+.subList {
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.subRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  padding: 0.3rem 0;
+}
+
+.subOriginal {
+  color: var(--error);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.subArrow {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.subReplacement {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.subPrice {
+  font-size: 0.72rem;
+  margin-left: 0.4rem;
+  opacity: 0.7;
+}
+
+.ownedBadge {
+  font-size: 0.65rem;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 500;
+}
+
+/* Unfillable slots */
+.unfillableSection {
+  padding: 0.75rem 1rem;
+  background: var(--warning);
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid var(--warning);
+  border-radius: 10px;
+}
+
+.unfillableNote {
+  font-size: 0.82rem;
+  color: var(--warning);
+  margin: 0 0 0.4rem;
+}
+
+.unfillableList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.unfillableItem {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* Card list */
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.group {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--bg-elevated);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.groupName {
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.groupCount {
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-top: 1px solid var(--border);
+}
+
+.row:first-child {
+  border-top: none;
+}
+
+.row:hover {
+  background: var(--accent-light);
+}
+
+.row.substitute {
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.qty {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  min-width: 24px;
+}
+
+.cardName {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.subBadge {
+  font-size: 0.6rem;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  background: var(--info-bg);
+  color: var(--info);
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.cardPrice {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  min-width: 48px;
+  text-align: right;
+}
+
+.ownedMark {
+  color: var(--success);
+  font-size: 0.85rem;
+}

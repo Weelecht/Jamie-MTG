@@ -1,0 +1,73 @@
+.wrapper {
+  position: relative;
+  aspect-ratio: 488 / 680;
+  overflow: hidden;
+  background-color: var(--bg);
+  width: 100%;
+}
+
+.wrapper.small {
+  max-width: 146px;
+}
+
+.wrapper.normal {
+  max-width: none;
+}
+
+.wrapper.large {
+  max-width: 488px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.2s ease;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.hidden {
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    var(--skeleton) 30%,
+    var(--skeleton-shine) 50%,
+    var(--skeleton) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background-color: var(--bg);
+}
+
+.fallbackText {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-align: center;
+  word-break: break-word;
+}

@@ -1,0 +1,130 @@
+.page {
+  padding: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.pageWide {
+  max-width: none;
+  padding: 0.5rem;
+}
+
+.page h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: var(--bg-card);
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: white;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  color: var(--text-secondary);
+}
+
+.previewSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.previewSection h2 {
+  font-size: 1.25rem;
+}
+
+.errors {
+  padding: 0.75rem 1rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+  color: var(--error);
+  font-size: 0.8rem;
+}
+
+.errors ul {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.errors li {
+  font-family: monospace;
+  font-size: 0.75rem;
+}
+
+.progressBar {
+  width: 100%;
+  max-width: 400px;
+  height: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+.done {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.done h2 {
+  color: var(--success);
+  margin-bottom: 0.5rem;
+}
+
+.doneActions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.sourceSelect {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sourceLabel {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.sourceButtons {
+  display: flex;
+  gap: 0.5rem;
+}
